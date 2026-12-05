@@ -1,6 +1,6 @@
 // Deletion In LL
 
-class Node {
+class Node{
 
     int data;
     Node next;
@@ -16,7 +16,7 @@ class Node {
     }
 }
 
-public class singleLL2 {
+class singleLL2 {
 
     public static Node convertArr2LL(int[] arr) {
 

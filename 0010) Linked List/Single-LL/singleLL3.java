@@ -15,7 +15,7 @@ class Node{
     }
 }
 
-public class singleLL3 {
+class singleLL3{
     
     public static void printLL(Node head){
 
