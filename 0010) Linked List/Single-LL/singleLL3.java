@@ -1,16 +1,16 @@
 // Insertion in LL
 
-class Node{
+class Node3{
 
   int data;
-  Node next;
+  Node3 next;
 
-  Node(int data, Node next){
+  Node3(int data, Node3 next){
     this.data = data;
     this.next = next;
   }
 
-  Node(int data){
+  Node3(int data){
     this.data = data;
     this.next = null;
   }
@@ -18,9 +18,9 @@ class Node{
 
 class singleLL3{
 
-  public static void PrintLL(Node head){
+  public static void PrintLL(Node3 head){
 
-        Node temp = head;
+        Node3 temp = head;
 
         while(temp != null) {
           System.out.print(temp.data + " ");
@@ -29,13 +29,13 @@ class singleLL3{
         System.out.println();
     }
 
-    public static Node convertArr2LL(int[] arr){
+    public static Node3 convertArr2LL(int[] arr){
 
-      Node head = new Node(arr[0]);
-      Node mover = head;
+      Node3 head = new Node3(arr[0]);
+      Node3 mover = head;
 
       for(int i = 1; i < arr.length; i++){
-        Node temp = new Node(arr[i]);
+        Node3 temp = new Node3(arr[i]);
         mover.next = temp;
         mover = temp;
       }
@@ -44,31 +44,31 @@ class singleLL3{
     }
 
     // Insertion of head
-    public static Node insertHead(Node head, int val){
-      Node newHead = new Node(val, head);
+    public static Node3 insertHead(Node3 head, int val){
+      Node3 newHead = new Node3(val, head);
       return newHead;
     }
 
     // Insertion of tail
-    public static Node insertTail(Node head, int val){
+    public static Node3 insertTail(Node3 head, int val){
       
-      Node temp = head;
+      Node3 temp = head;
 
       while(temp.next != null){
         temp = temp.next;
       }
 
-      Node newTail = new Node(val);
+      Node3 newTail = new Node3(val);
       temp.next = newTail;
 
       return head;
     }
 
     // Insertion At kth Position
-    public static Node insertAtK(Node head, int k, int val){
+    public static Node3 insertAtK(Node3 head, int k, int val){
 
-      Node temp = head;
-      Node prev = null;
+      Node3 temp = head;
+      Node3 prev = null;
       int cnt = 0;
 
       while(temp != null){
@@ -76,8 +76,8 @@ class singleLL3{
         cnt++;
 
         if(cnt == k){
-          Node newNode = new Node(val, temp);
-          prev.next = newNode;
+          Node3 newNode3 = new Node3(val, temp);
+          prev.next = newNode3;
           break;
         }
 
@@ -89,16 +89,16 @@ class singleLL3{
     }
 
     // Insertion Before val
-    public static Node insertBeforeVal(Node head, int el, int val){
+    public static Node3 insertBeforeVal(Node3 head, int el, int val){
 
-      Node temp = head;
-      Node prev = null;
+      Node3 temp = head;
+      Node3 prev = null;
 
       while(temp != null){
 
         if(temp.data == val){
-          Node newNode = new Node(el, temp);
-          prev.next = newNode;
+          Node3 newNode3 = new Node3(el, temp);
+          prev.next = newNode3;
           break;
         }
 
@@ -113,7 +113,7 @@ class singleLL3{
 
       int[] arr = {1, 2, 3, 4, 5, 6};
 
-      Node head = convertArr2LL(arr);
+      Node3 head = convertArr2LL(arr);
       PrintLL(head);
 
       head = insertHead(head, 0);

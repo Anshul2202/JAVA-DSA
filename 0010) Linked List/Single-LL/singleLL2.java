@@ -1,15 +1,15 @@
 // Deletion in LL
-class Node{
+class Node2{
 
   int data;
-  Node next;
+  Node2 next;
 
-  Node(int data, Node next) {
+  Node2(int data, Node2 next) {
     this.data = data;
     this.next = next;
   }
 
-  Node(int data) {
+  Node2(int data) {
     this.data = data;
     this.next = null;
   }
@@ -17,9 +17,9 @@ class Node{
 
 class sinlgeLL2{
 
-  public static void PrintLL(Node head) {
+  public static void PrintLL(Node2 head) {
 
-    Node temp = head;
+    Node2 temp = head;
 
     while (temp != null) {
       System.out.print(temp.data + " ");
@@ -28,13 +28,13 @@ class sinlgeLL2{
     System.out.println();
   }
 
-  public static Node convertArr2LL(int[] arr) {
+  public static Node2 convertArr2LL(int[] arr) {
 
-    Node head = new Node(arr[0]);
-    Node mover = head;
+    Node2 head = new Node2(arr[0]);
+    Node2 mover = head;
 
     for (int i = 1; i < arr.length; i++) {
-      Node temp = new Node(arr[i]);
+      Node2 temp = new Node2(arr[i]);
       mover.next = temp;
       mover = temp;
     }
@@ -43,16 +43,16 @@ class sinlgeLL2{
   }
 
   // Deletion of head
-  public static Node DeleteHead(Node head) {
+  public static Node2 DeleteHead(Node2 head) {
 
     head = head.next;
     return head;
   }
 
   // Deletion of tail
-  public static Node DeleteTail(Node head) {
+  public static Node2 DeleteTail(Node2 head) {
 
-    Node temp = head;
+    Node2 temp = head;
 
     while (temp.next.next != null) {
       temp = temp.next;
@@ -63,10 +63,10 @@ class sinlgeLL2{
   }
 
   // Deletion of kth el
-  public static Node DeleteKthEl(Node head, int k) {
+  public static Node2 DeleteKthEl(Node2 head, int k) {
 
-    Node temp = head;
-    Node prev = null;
+    Node2 temp = head;
+    Node2 prev = null;
     int cnt = 0;
 
     while (temp != null) {
@@ -86,10 +86,10 @@ class sinlgeLL2{
   }
 
   // Deletion of given val
-  public static Node DeleteVal(Node head, int val) {
+  public static Node2 DeleteVal(Node2 head, int val) {
 
-    Node temp = head;
-    Node prev = null;
+    Node2 temp = head;
+    Node2 prev = null;
 
     while (temp != null) {
 
@@ -109,7 +109,7 @@ class sinlgeLL2{
 
     int[] arr = { 1, 2, 3, 4, 5, 6 };
 
-    Node head = convertArr2LL(arr);
+    Node2 head = convertArr2LL(arr);
     PrintLL(head);
 
     head = DeleteHead(head);
