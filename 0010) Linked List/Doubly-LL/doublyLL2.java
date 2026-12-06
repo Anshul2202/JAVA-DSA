@@ -105,10 +105,8 @@ class doublyLL2 {
     public static NodeDll2 DeleteVal(NodeDll2 head, int val){
 
         NodeDll2 temp = head;
-        int cnt = 0;
 
         while(temp != null){
-            cnt++;
 
             if(temp.data == val){
 
