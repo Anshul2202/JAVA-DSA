@@ -1,142 +1,126 @@
-// Deletion In LL
-
 class Node{
 
-    int data;
-    Node next;
+  int data;
+  Node next;
 
-    Node(int data) {
-        this.data = data;
-        this.next = null;
-    }
+  Node(int data, Node next) {
+    this.data = data;
+    this.next = next;
+  }
 
-    Node(int data, Node next) {
-        this.data = data;
-        this.next = next;
-    }
+  Node(int data) {
+    this.data = data;
+    this.next = null;
+  }
 }
 
-class singleLL2 {
+class sinlgeLL2{
 
-    public static Node convertArr2LL(int[] arr) {
+  public static void PrintLL(Node head) {
 
-        Node head = new Node(arr[0]);
-        Node mover = head;
+    Node temp = head;
 
-        for (int i = 1; i < arr.length; i++) {
-            Node temp = new Node(arr[i]);
-            mover.next = temp;
-            mover = temp;
-        }
+    while (temp != null) {
+      System.out.print(temp.data + " ");
+      temp = temp.next;
+    }
+    System.out.println();
+  }
 
-        return head;
+  public static Node convertArr2LL(int[] arr) {
+
+    Node head = new Node(arr[0]);
+    Node mover = head;
+
+    for (int i = 1; i < arr.length; i++) {
+      Node temp = new Node(arr[i]);
+      mover.next = temp;
+      mover = temp;
     }
 
-    public static void printLL(Node head) {
+    return head;
+  }
 
-        Node temp = head;
+  // Deletion of head
+  public static Node DeleteHead(Node head) {
 
-        while (temp != null) {
-            System.out.print(temp.data + " ");
-            temp = temp.next;
-        }
+    head = head.next;
+    return head;
+  }
 
-        System.out.println();
+  // Deletion of tail
+  public static Node DeleteTail(Node head) {
+
+    Node temp = head;
+
+    while (temp.next.next != null) {
+      temp = temp.next;
     }
 
-    // Delete Head
-    public static Node deleteHead(Node head) {
+    temp.next = null;
+    return head;
+  }
 
-        if (head.next == null) return null;
+  // Deletion of kth el
+  public static Node DeleteKthEl(Node head, int k) {
 
-        head = head.next;
-        return head;
+    Node temp = head;
+    Node prev = null;
+    int cnt = 0;
+
+    while (temp != null) {
+
+      cnt++;
+
+      if (cnt == k) {
+        prev.next = temp.next;
+        break;
+      }
+
+      prev = temp;
+      temp = temp.next;
     }
 
-    // Delete Tail
-    public static Node deleteTail(Node head) {
+    return head;
+  }
 
-        if (head.next == null) return null;
+  // Deletion of given val
+  public static Node DeleteVal(Node head, int val) {
 
-        Node temp = head;
+    Node temp = head;
+    Node prev = null;
 
-        while (temp.next.next != null) {
-            temp = temp.next;
-        }
+    while (temp != null) {
 
-        temp.next = temp.next.next;
-        return head;
+      if (temp.data == val) {
+        prev.next = temp.next;
+        break;
+      }
+
+      prev = temp;
+      temp = temp.next;
     }
 
-    // Delete Kth El
-    public static Node deleteKthEl(Node head, int k) {
+    return head;
+  }
 
-        if (k == 1) {
-            head = deleteHead(head);
-            return head;
-        }
+  public static void main(String[] args) {
 
-        Node temp = head;
-        Node prev = null;
-        int cnt = 0;
+    int[] arr = { 1, 2, 3, 4, 5, 6 };
 
-        while (temp != null) {
-            cnt++;
+    Node head = convertArr2LL(arr);
+    PrintLL(head);
 
-            if (cnt == k) {
-                prev.next = temp.next;
-                break;
-            }
+    head = DeleteHead(head);
+    PrintLL(head);
 
-            prev = temp;
-            temp = temp.next;
-        }
+    head = DeleteTail(head);
+    PrintLL(head);
 
-        return head;
-    }
+    head = DeleteKthEl(head, 2);
+    PrintLL(head);
 
-    // Delete Value
-    public static Node deleteVal(Node head, int val) {
-
-        Node temp = head;
-        Node prev = null;
-
-        while (temp != null) {
-
-            if (temp.data == val) {
-                prev.next = temp.next;
-                break;
-            }
-
-            prev = temp;
-            temp = temp.next;
-        }
-
-        return head;
-    }
-
-    public static void main(String[] args) {
-
-        int[] arr = {12, 6, 3, 5, 1, 6, 8, 0, 7, 5, 3};
-
-        Node head = convertArr2LL(arr);
-
-        printLL(head);
-
-        // Deletion Of Head
-        head = deleteHead(head);
-        printLL(head);
-
-        // Deletion Of Tail
-        head = deleteTail(head);
-        printLL(head);
-
-        // Deletion Of Kth Element
-        head = deleteKthEl(head, 1);
-        printLL(head);
-
-        // Deletion Of Value
-        head = deleteVal(head, 5);
-        printLL(head);
-    }
+    head = DeleteVal(head, 4);
+    PrintLL(head);
+  }
 }
