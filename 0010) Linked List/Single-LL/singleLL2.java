@@ -1,3 +1,4 @@
+// Deletion in LL
 class Node{
 
   int data;

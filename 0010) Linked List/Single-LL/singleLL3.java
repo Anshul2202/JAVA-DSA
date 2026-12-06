@@ -1,133 +1,133 @@
 // Insertion in LL
+
 class Node{
 
-    int data;
-    Node next;
+  int data;
+  Node next;
 
-    Node(int data, Node next){
-        this.data = data;
-        this.next = next;
-    }
+  Node(int data, Node next){
+    this.data = data;
+    this.next = next;
+  }
 
-    Node(int data){
-        this.data = data;
-        this.next = null;
-    }
+  Node(int data){
+    this.data = data;
+    this.next = null;
+  }
 }
 
 class singleLL3{
-    
-    public static void printLL(Node head){
+
+  public static void PrintLL(Node head){
 
         Node temp = head;
 
-        while(temp != null){
-            System.out.print(temp.data + " ");
-            temp = temp.next;
+        while(temp != null) {
+          System.out.print(temp.data + " ");
+          temp = temp.next;
         }
         System.out.println();
     }
 
     public static Node convertArr2LL(int[] arr){
 
-        Node head = new Node(arr[0]);
-        Node mover = head;
+      Node head = new Node(arr[0]);
+      Node mover = head;
 
-        for(int i = 1; i < arr.length; i++){
-            Node temp = new Node(arr[i]);
-            mover.next = temp;
-            mover = temp;
-        }
+      for(int i = 1; i < arr.length; i++){
+        Node temp = new Node(arr[i]);
+        mover.next = temp;
+        mover = temp;
+      }
 
-        return head;
+      return head;
     }
 
-    // Insertion At Head
+    // Insertion of head
     public static Node insertHead(Node head, int val){
-        Node newHead = new Node(val, head);
-        return newHead;
+      Node newHead = new Node(val, head);
+      return newHead;
     }
 
-    // Insertion At Tail
+    // Insertion of tail
     public static Node insertTail(Node head, int val){
+      
+      Node temp = head;
 
-        Node temp = head;
+      while(temp.next != null){
+        temp = temp.next;
+      }
 
-        while(temp.next != null){
-            temp = temp.next;
+      Node newTail = new Node(val);
+      temp.next = newTail;
+
+      return head;
+    }
+
+    // Insertion At kth Position
+    public static Node insertAtK(Node head, int k, int val){
+
+      Node temp = head;
+      Node prev = null;
+      int cnt = 0;
+
+      while(temp != null){
+
+        cnt++;
+
+        if(cnt == k){
+          Node newNode = new Node(val, temp);
+          prev.next = newNode;
+          break;
         }
 
-        Node newTail = new Node(val);
-        temp.next = newTail;
+        prev = temp;
+        temp = temp.next;
+      }
 
-        return head;
+      return head;
     }
 
-    // Insert At kth Position
-    public static Node insertK(Node head, int val, int k){
+    // Insertion Before val
+    public static Node insertBeforeVal(Node head, int el, int val){
 
-        Node temp = head, prev = null;
-        int cnt = 0;
+      Node temp = head;
+      Node prev = null;
 
-        while(temp != null){
-            cnt++;
+      while(temp != null){
 
-            if(cnt == k){
-                Node newNode = new Node(val, temp);
-                prev.next = newNode;
-                break;
-            }
-
-            prev = temp;
-            temp = temp.next;
+        if(temp.data == val){
+          Node newNode = new Node(el, temp);
+          prev.next = newNode;
+          break;
         }
 
-        return head;
+        prev = temp;
+        temp = temp.next;
+      }
+
+      return head;
     }
 
-    // Insertion Before Val
-    public static Node insertBeforeVal(Node head, int val, int x){
+    public static void main(String[] args) {
 
-        Node temp = head, prev = null;
+      int[] arr = {1, 2, 3, 4, 5, 6};
 
-        while(temp != null){
+      Node head = convertArr2LL(arr);
+      PrintLL(head);
 
-            if(temp.data == x){
+      head = insertHead(head, 0);
+      PrintLL(head);
 
-                Node newNode = new Node(val, temp);
-                prev.next = newNode;
-                break;
-            }
+      head = insertTail(head, 7);
+      PrintLL(head);
 
-            prev = temp;
-            temp = temp.next;
-        }
+      head = insertAtK(head, 3, 9);
+      PrintLL(head);
 
-        return head;
+      head = insertBeforeVal(head, 10, 7);
+      PrintLL(head);
     }
 
-    public static void main(String args[]){
 
-        int[] arr = {1, 3, 4, 5, 9, 10, 14};
-        
-        Node head = convertArr2LL(arr);
-        printLL(head);
-
-        // Insertion At Head
-        head = insertHead(head, 0);
-        printLL(head);
-
-        // Insertion At Tail
-        head = insertTail(head, 20);
-        printLL(head);
-
-        // Insert At kth Position
-        insertK(head, 21, 5);
-        printLL(head);
-
-        // Insertion Before Value
-        insertBeforeVal(head, 19, 21);
-        printLL(head);
-
-    }
 }

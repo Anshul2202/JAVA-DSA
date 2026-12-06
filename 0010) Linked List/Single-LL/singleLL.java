@@ -14,7 +14,7 @@ class Node{
     }
 }
 
-public class singleLL {
+class singleLL {
     public static void main(String[] args) {
       
       int[] arr = {12, 6, 7, 11, 1, 3, 5};
