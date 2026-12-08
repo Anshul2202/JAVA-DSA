@@ -1,9 +1,29 @@
+class NodeDll4{
+
+    int data;
+    NodeDll4 next;
+    NodeDll4 prev;
+
+    NodeDll4(int data, NodeDll4 next, NodeDll4 prev){
+        this.data = data;
+        this.next = next;
+        this.prev = prev;
+    }
+
+    NodeDll4(int data){
+        this.data = data;
+        this.next = null;
+        this.prev = null;
+    }
+}
+
+
 class RevDLL {
 
-    public static NodeDll revDLL(NodeDll head){
+    public static NodeDll4 revDLL(NodeDll4 head){
 
-        NodeDll current = head;
-        NodeDll temp = null;
+        NodeDll4 current = head;
+        NodeDll4 temp = null;
 
         while(current != null){
 
@@ -17,14 +37,14 @@ class RevDLL {
         return temp.prev;
     }
 
-    public static NodeDll convertArr2DLL(int[] arr){
+    public static NodeDll4 convertArr2DLL(int[] arr){
 
-        NodeDll head = new NodeDll(arr[0]);
-        NodeDll mover = head;
+        NodeDll4 head = new NodeDll4(arr[0]);
+        NodeDll4 mover = head;
 
         for(int i = 1; i < arr.length; i++){
 
-            NodeDll newNode = new NodeDll(arr[i]);
+            NodeDll4 newNode = new NodeDll4(arr[i]);
             newNode.prev = mover;
             mover.next = newNode;
 
@@ -34,9 +54,9 @@ class RevDLL {
         return head;
     }
 
-    public static void PrintDLL(NodeDll head){
+    public static void PrintDLL(NodeDll4 head){
 
-        NodeDll temp = head;
+        NodeDll4 temp = head;
 
         while(temp != null){
             System.out.print(temp.data + " ");
@@ -48,7 +68,7 @@ class RevDLL {
     public static void main(String[] arr){
 
         int[] nums = {1, 2, 3, 4, 5, 6, 7};
-        NodeDll head = convertArr2DLL(nums);
+        NodeDll4 head = convertArr2DLL(nums);
         PrintDLL(head);
 
         head = revDLL(head);
