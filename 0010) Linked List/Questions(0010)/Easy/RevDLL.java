@@ -1,77 +1,72 @@
 class NodeDll4{
 
-    int data;
-    NodeDll4 next;
-    NodeDll4 prev;
+  int data;
+  NodeDll4 next;
+  NodeDll4 prev;
 
-    NodeDll4(int data, NodeDll4 next, NodeDll4 prev){
-        this.data = data;
-        this.next = next;
-        this.prev = prev;
-    }
+  NodeDll4(int data, NodeDll4 next, NodeDll4 prev){
+    this.data = data;
+    this.next = next;
+    this.prev = prev;
+  }
 
-    NodeDll4(int data){
-        this.data = data;
-        this.next = null;
-        this.prev = null;
-    }
+  NodeDll4(int data){
+    this.data = data;
+    this.next = null;
+    this.prev = null;
+  }
 }
+class RevDLL{
 
+   public static NodeDll4 convertArr2DLL(int[] arr){
 
-class RevDLL {
+    NodeDll4 head = new NodeDll4(arr[0]);
+    NodeDll4 mover = head;
 
-    public static NodeDll4 revDLL(NodeDll4 head){
+    for(int i = 1; i < arr.length; i++){
+      NodeDll4 newNodeDll4 = new NodeDll4(arr[i], null, mover);
+      mover.next = newNodeDll4;
 
-        NodeDll4 current = head;
-        NodeDll4 temp = null;
-
-        while(current != null){
-
-            temp = current.prev;
-            current.prev = current.next;
-            current.next = temp;
-
-            current = current.prev;
-        }
-
-        return temp.prev;
+      mover = newNodeDll4;
     }
 
-    public static NodeDll4 convertArr2DLL(int[] arr){
+    return head;
+  }
 
-        NodeDll4 head = new NodeDll4(arr[0]);
-        NodeDll4 mover = head;
+  public static void PrintDLL(NodeDll4 head){
 
-        for(int i = 1; i < arr.length; i++){
+    NodeDll4 temp = head;
+    while(temp != null){
+      System.out.print(temp.data + " ");
 
-            NodeDll4 newNode = new NodeDll4(arr[i]);
-            newNode.prev = mover;
-            mover.next = newNode;
+      temp = temp.next;
+    }
+    System.out.println();
+  }
 
-            mover = newNode;
-        }
+  public static NodeDll4 revDLL(NodeDll4 head){
+    NodeDll4 currentNodeDll4 = head;
+    NodeDll4 temp = null;
 
-        return head;
+    while(currentNodeDll4 != null){
+      temp = currentNodeDll4.prev;
+      currentNodeDll4.prev = currentNodeDll4.next;
+      currentNodeDll4.next = temp;
+
+      currentNodeDll4 = currentNodeDll4.prev;
     }
 
-    public static void PrintDLL(NodeDll4 head){
+    return temp.prev;
+  }
 
-        NodeDll4 temp = head;
 
-        while(temp != null){
-            System.out.print(temp.data + " ");
-            temp = temp.next;
-        }
-        System.out.println();
-    }
+  public static void main(String[] arr){
+    int[] nums = {1, 2, 3, 4, 5, 6 ,7, 8, 9};
 
-    public static void main(String[] arr){
+    NodeDll4 head = convertArr2DLL(nums);
+    PrintDLL(head);
 
-        int[] nums = {1, 2, 3, 4, 5, 6, 7};
-        NodeDll4 head = convertArr2DLL(nums);
-        PrintDLL(head);
-
-        head = revDLL(head);
-        PrintDLL(head);
-    }
+    head = revDLL(head);
+    PrintDLL(head);
+  }
 }
