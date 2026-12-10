@@ -1,7 +1,7 @@
 // 328 - Odd Even Linked List
 
 // Definition for singly-linked list.
-class ListNode328{
+ class ListNode328{
      int val;
      ListNode328 next;
      ListNode328() {}
