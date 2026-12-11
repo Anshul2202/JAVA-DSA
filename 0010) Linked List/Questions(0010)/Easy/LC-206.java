@@ -10,6 +10,8 @@ class ListNode206 {
 }
 
 class Solution206 {
+
+    // Iterative Approach
     public ListNode206 reverseList(ListNode206 head) {
         
         ListNode206 prev = null;
@@ -23,5 +25,19 @@ class Solution206 {
         }
 
         return prev;
+    }
+
+    // Recursive Approach
+    public ListNode206 reverseList2(ListNode206 head) {
+        
+        if(head == null || head.next == null) return head;
+
+        ListNode206 newHead = reverseList(head.next);
+
+        ListNode206 front = head.next;
+        front.next = head;
+        head.next = null;
+
+        return newHead;
     }
 }
