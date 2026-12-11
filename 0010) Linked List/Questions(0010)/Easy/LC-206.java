@@ -1,7 +1,5 @@
 // 206 - Reverse Linked List
 
-import java.util.*;
-
 // Definition for singly-linked list.
 class ListNode206 {
     int val;
@@ -14,21 +12,16 @@ class ListNode206 {
 class Solution206 {
     public ListNode206 reverseList(ListNode206 head) {
         
-        List<Integer> list = new ArrayList<>();
+        ListNode206 prev = null;
         ListNode206 temp = head;
 
         while(temp != null){
-            list.add(temp.val);
-            temp = temp.next;
+            ListNode206 front = temp.next;
+            temp.next = prev;
+            prev = temp;
+            temp = front;
         }
 
-        int i = list.size() - 1;
-        temp = head;
-        while(temp != null){
-            temp.val = list.get(i--);
-            temp = temp.next;
-        }
-
-        return head;
+        return prev;
     }
 }
