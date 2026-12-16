@@ -10,63 +10,32 @@ class ListNode25 {
  }
 
 class Solution25 {
-    public ListNode25 reverseKGroup(ListNode25 head, int k) {
+    public ListNode25 rotateRight(ListNode25 head, int k) {
+
+        if(head == null || head.next == null) return head;
         
-        ListNode25 temp = head, front = null, prev = null;
+        ListNode25 tail = head;
+        int len = 1;
 
-        while(temp != null){
-
-            ListNode25 kthNode = getKthNode25(temp , k);
-
-            if(kthNode == null){
-                if(prev != null) prev.next = temp;
-                break;
-            }
-
-            front = kthNode.next;
-            kthNode.next = null;
-
-            reverseLL25(temp);
-
-            if(temp == head) head = kthNode;
-            else{
-                prev.next = kthNode;
-            }
-
-            prev = temp;
-            temp = front;
+        while(tail.next != null){
+            len++;
+            tail = tail.next;
         }
 
-        return head;
-    }
-
-
-    public ListNode25 getKthNode25(ListNode25 head, int k){
+        tail.next = head;
+        k = k % len;
 
         ListNode25 temp = head;
+        int cnt = len - k;
 
-        while(temp != null){
-            k--;
+        while(cnt != 1){
+            cnt--;
             temp = temp.next;
-
-            if(k == 1) return temp;
         }
 
-        return null;
-    }
+        ListNode25 newHead = temp.next;
+        temp.next = null;
 
-
-    public ListNode25 reverseLL25(ListNode25 head){
-
-        ListNode25 temp = head, prev = null;
-
-        while(temp != null){
-            ListNode25 front = temp.next;
-            temp.next = prev;
-            prev = temp;
-            temp = front;
-        }
-
-        return prev;
+        return newHead;
     }
 }
