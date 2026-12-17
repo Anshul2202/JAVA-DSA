@@ -1,6 +1,5 @@
 // 138 - Copy List with Random Pointer
 
-
 // Definition for a Node138.
 class Node138 {
     int val;
@@ -14,25 +13,42 @@ class Node138 {
     }
 }
 
+
 class Solution138 {
     public Node138 copyRandomList(Node138 head) {
+
+        if(head == null) return head;
         
-        HashMap<Node138, Node138> map = new HashMap<>();
         Node138 temp = head;
 
         while(temp != null){
             Node138 Node138 = new Node138(temp.val);
-            map.put(temp, Node138);
-            temp = temp.next;
+            Node138.next = temp.next;
+            temp.next = Node138;
+            temp = temp.next.next;
         }
 
         temp = head;
         while(temp != null){
-            map.get(temp).next = map.get(temp.next);
-            map.get(temp).random = map.get(temp.random);
-            temp = temp.next;
+            if(temp.random == null){
+                temp.next.random = null;
+            }
+            else{
+                temp.next.random = temp.random.next;
+            }
+            temp = temp.next.next;
         }
 
-        return map.get(head);
+        temp = head;
+        Node138 copyHead = head.next;
+        while(temp.next.next != null){
+            Node138 copy = temp.next;
+            temp.next = temp.next.next;
+            copy.next = copy.next.next;
+            temp = temp.next;
+        }
+        temp.next = null;
+
+        return copyHead;
     }
 }
