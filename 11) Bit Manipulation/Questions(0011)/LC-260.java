@@ -1,22 +1,22 @@
 // 260 - Single Number III
 
-import java.util.*;
-
 class Solution260 {
     public int[] singleNumber(int[] nums) {
         
-        HashMap<Integer, Integer> map = new HashMap<>();
-        int[] ans = new int[2];
+        int n = 0;
+        for(int i = 0; i < nums.length; i++){
+            n = n ^ nums[i];
+        }
+
+        n = (n & (n - 1)) ^ n;
+        int b1 = 0, b2 = 0;
 
         for(int i = 0; i < nums.length; i++){
-            map.put(nums[i], map.getOrDefault(nums[i], 0) + 1);
+
+            if((nums[i] & n) != 0) b1 = b1 ^ nums[i];
+            else b2 = b2 ^ nums[i];
         }
 
-        int i = 0;
-        for(int key : map.keySet()){
-            if(map.get(key) == 1) ans[i++] = key;
-        }
-
-        return ans;
+        return new int[]{b1, b2};
     }
 }
