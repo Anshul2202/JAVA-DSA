@@ -3,25 +3,23 @@
 class Solution860 {
     public boolean lemonadeChange(int[] bills) {
         
-        int fiveD = 0, tenD = 0;
+        int D5 = 0, D10 = 0;
         for(int i = 0; i < bills.length; i++){
 
-            if(bills[i] == 5) fiveD++;
+            if(bills[i] == 5) D5++;
             else if(bills[i] == 10){
-                tenD++;
-                fiveD--;
+                D10++;
+                D5--;
             }
             else{
-                if(tenD >= 1){
-                    tenD--;
-                    fiveD--;
+                if(D10 != 0){
+                    D10--;
+                    D5--;
                 }
-                else{
-                    fiveD -= 3;
-                }
+                else D5 -= 3;
             }
 
-            if(fiveD < 0) return false;
+            if(D5 < 0) return false;
         }
 
         return true;
