@@ -1,6 +1,6 @@
 // 135 - Candy
 
-class Solution135{
+class Solution135 {
     public int candy(int[] ratings) {
         
         int sum = 1, i = 1;
@@ -28,7 +28,6 @@ class Solution135{
 
             if(down > peak) sum += down - peak;
         }
-
         return sum;
     }
 }
